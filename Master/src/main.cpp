@@ -1,4 +1,7 @@
 #include <Arduino.h>
+#include <DHT.h>
+
+
 
 
 /*
@@ -19,6 +22,10 @@ Pendências:
 const float height = 1200.0; // em mm
 const float offset = 450.0;
 const int LimitLevel = 70;
+const int LimitHumidity = 90;
+
+
+
 
 /*Dados personalizados*/
 
@@ -26,6 +33,7 @@ struct AnalogObject{
   const byte Address[2];
   int Value;
 };
+
   
 struct DigitalObject {
   const byte Address;
@@ -41,12 +49,22 @@ struct AnalogObject WaterLevel = {
   0
 };
 
+struct AnalogObject AirHumidity = { 
+  {11, 0},  //Trigger = 12 e Echo = 13 
+  0
+};
+
+DHT dht(AirHumidity.Address[0], DHT11);
+
+
 
 
 /*Protótipos das funções*/
 int ScaleWaterLevel(float Value);
 float Ultrassonic(struct AnalogObject Sensor);
 void Median(struct AnalogObject *Object, int size);
+void SensorHumidity(struct AnalogObject *Object);
+
 
 
 
@@ -55,6 +73,7 @@ void setup() {
   Serial.begin(9600);
   pinMode(WaterLevel.Address[0], OUTPUT);
   pinMode(WaterLevel.Address[1], INPUT);
+  dht.begin();
 
 }
 
@@ -66,7 +85,14 @@ void loop() {
   Serial.print(WaterLevel.Value);
   Serial.println("%");
   if (WaterLevel.Value >= LimitLevel){
-    Serial.println("ALERTA!!!!!");
+    Serial.println(AirHumidity.Value);
+    
+    SensorHumidity(&AirHumidity);
+    if (AirHumidity.Value >= LimitHumidity){
+      Serial.println("ALERTA!!!!!");
+      
+    }
+  
   }
 
   // put your main code here, to run repeatedly:
@@ -187,6 +213,15 @@ void Median(struct AnalogObject *Object, int size){
 
   Object->Value = ScaleWaterLevel(median); 
 
+
+}
+
+void SensorHumidity(struct AnalogObject *Object){
+
+  Object->Value = (int)dht.readHumidity();
+
+  //Forçar
+  //Object->Value = 80;
 
 }
 
