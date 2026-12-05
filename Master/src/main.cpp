@@ -19,10 +19,10 @@ Pendências:
 
 /*Variáveis Globais*/
 
-const float height = 1200.0; // em mm
-const float offset = 450.0;
+const float height = 190.0; // em mm
+const float offset = (350); //450mm no mínimo por causa do range do sensor
 const int LimitLevel = 70;
-const int LimitHumidity = 10;
+const int LimitHumidity = 30; //Ideal é 90, mas para teste deixar um valor baixo.
 
 
 
@@ -157,6 +157,7 @@ float Ultrassonic(struct AnalogObject Sensor){
 }
 
 int ScaleWaterLevel(float Distance){
+  Serial.println(Distance);
   float auxCalc = height - (Distance - offset);
   float auxCalc2 = (auxCalc * 100)/height; //Encontrar a porcentagem do nível de água.
   if (auxCalc2 < 0.0){
