@@ -1,9 +1,6 @@
 #include <Arduino.h>
 #include <DHT.h>
 
-
-
-
 /*
 Autores: Felipe e Matheus
 última modificação: 04/12/2026 17:40
@@ -12,15 +9,15 @@ Pendências:
 
 1 - (OK) Adicionar a conversão da leitura em mm para um valor de nível de água.
 2 - (OK) Adicionar a leitura da umidade.
-3 - Realizar a lógica de encadeamento condicional para ligar o alarme do buzzer e do LED.
+3 - (OK) Realizar a lógica de encadeamento condicional para ligar o alarme do buzzer e do LED.
 
 
 */
 
 /*Variáveis Globais*/
 
-const float height = 190.0; // em mm
-const float offset = (350); //450mm no mínimo por causa do range do sensor
+const float height = 180.0; // em mm
+const float offset = 100; // no mínimo por causa do range do sensor
 const int LimitLevel = 70;
 const int LimitHumidity = 30; //Ideal é 90, mas para teste deixar um valor baixo.
 
